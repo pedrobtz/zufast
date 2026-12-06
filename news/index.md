@@ -1,6 +1,10 @@
 # Changelog
 
+## zufast (development version)
+
 ## zufast 0.1.1
+
+CRAN release: 2026-11-27
 
 - `zufast/datetime.h`: ISO 8601 week dates. `zuf_weekday_from_days()`,
   `zuf_iso_week_from_days()` (week-numbering year and week),
