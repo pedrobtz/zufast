@@ -3,7 +3,12 @@
 # r-actions' revdep.yml). Only when the headers or the list change, weekly,
 # or on demand. tools/run-revdep does the same locally.
 on:
+  # On a pull request, only `full-ci` runs this, once; the next push does
+  # not (ci.md, Lean PRs). A push still starts the workflow, with every job
+  # skipped and no runner taken, so that it cancels a full run of the commit
+  # it replaces.
   pull_request:
+    types: [synchronize, labeled]
     paths:
       - inst/include/**
       - tools/revdep/**
@@ -22,6 +27,10 @@ concurrency:
 
 jobs:
   revdep:
+    if: >-
+      github.event_name != 'pull_request'
+      || (github.event.action != 'synchronize'
+        && contains(github.event.pull_request.labels.*.name, 'full-ci'))
     uses: pedrobtz/r-actions/.github/workflows/revdep.yml@v1
     permissions:
       contents: read
